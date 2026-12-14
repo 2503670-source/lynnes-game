@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lynne's Higher or Lower</title>
+<style>
+body{background:#111;color:white;font-family:Arial;text-align:center;padding:20px}
+.card{background:white;color:black;width:140px;height:200px;margin:20px auto;border-radius:15px;font-size:60px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.red{color:red}
+button{padding:15px 25px;font-size:18px;margin:10px;border-radius:10px;border:none}
+#higher{background:#00c853;color:white}
+#lower{background:#ff1744;color:white}
+</style>
+</head>
+<body>
+<h1>🃏 Lynne's Higher or Lower</h1>
+<p>Score: <span id="score">0</span> | Best: <span id="best">0</span></p>
+<div class="card" id="card">?</div>
+<p id="msg">Guess if the next card is HIGHER or LOWER!</p>
+<button id="higher" onclick="guess('higher')">HIGHER ⬆️</button>
+<button id="lower" onclick="guess('lower')">LOWER ⬇️</button>
+<br><button onclick="start()">New Game</button>
+
+<script>
+let cards=[2,3,4,5,6,7,8,9,10,11,12,13,14];
+let suits=['♠️','♥️','♦️','♣️'];
+let names={11:'J',12:'Q',13:'K',14:'A'};
+let current, score=0, best=0;
+function getCard(){
+  let v=cards[Math.floor(Math.random()*cards.length)];
+  let s=suits[Math.floor(Math.random()*suits.length)];
+  return {v:v,s:s};
+}
+function show(c){
+  let el=document.getElementById('card');
+  el.innerHTML=(names[c.v]||c.v)+'<br>'+c.s;
+  el.className='card '+(c.s=='♥️'||c.s=='♦️'?'red':'');
+}
+function start(){
+  score=0; document.getElementById('score').innerText=score;
+  current=getCard(); show(current);
+  document.getElementById('msg').innerText='Guess if the next card is HIGHER or LOWER!';
+}
+function guess(g){
+  let next=getCard();
+  let correct=(g=='higher' && next.v>current.v) || (g=='lower' && next.v<current.v);
+  if(next.v==current.v) correct=false;
+  show(next);
+  if(correct){
+    score+=100;
+    document.getElementById('score').innerText=score;
+    document.getElementById('msg').innerText='Correct! +100 🎉 Keep going!';
+    if(score>best){best=score; document.getElementById('best').innerText=best;}
+  } else {
+    document.getElementById('msg').innerText='Wrong! Game Over. Your score: '+score+'. Press New Game!';
+    score=0; document.getElementById('score').innerText=0;
+  }
+  current=next;
+}
+start();
+</script>
+</body>
+</html>
